@@ -191,6 +191,7 @@
     const d = DATA.device;
     return [
       el('h2', {}, 'Об устройстве'),
+      el('p', { className: 'tip' }, 'Коснитесь детали на модели или выберите её в списке «Детали».'),
       d.about.map((t) => el('p', {}, t)),
       table(d.specs),
       el('h3', {}, 'С чего начать'),
@@ -308,7 +309,7 @@
       asked = true;
       turn.a = r.text;
       turn.state = 'done';
-      turn.say = r.truncated ? 'Ответ обрезан: он вышел слишком длинным.' : r.other ? 'Haiku 5.5 для вас недоступна, ответила другая модель Claude.' : '';
+      turn.say = r.truncated ? 'Ответ обрезан: он вышел слишком длинным.' : r.other ? 'Haiku 5.5 сейчас недоступна, ответила другая модель Claude.' : '';
     } catch (e) {
       turn.a = e.text || '';
       turn.state = 'failed';

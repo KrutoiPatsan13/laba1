@@ -128,6 +128,7 @@ button:disabled { opacity: .5; cursor: default; }
 .basis.marking::before, .basis.silk::before { background: var(--link); }
 .basis.look::before { background: linear-gradient(90deg, var(--link) 50%, transparent 50%); }
 .basis.rebuilt::before { border-style: dashed; }
+.tip { display: none; color: var(--soft); }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .turnover { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .turnover button { color: var(--link); }
@@ -190,6 +191,7 @@ button:disabled { opacity: .5; cursor: default; }
   .tools > * { flex: none; }
   .split { order: -1; padding-inline: 0 4px; }
   .info { border: 0; }
+  .tip { display: block; }
   .read { overflow: visible; max-width: 760px; width: 100%; margin: 0 auto; padding: 20px 16px 28px; }
   .turn { scroll-margin-top: 74px; }
   .ask { position: sticky; bottom: 0; z-index: 5; padding: 8px 16px 10px; }
