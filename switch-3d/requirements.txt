@@ -1,0 +1,4 @@
+# Сервер страницы с 3D-моделью (Python 3.10+)
+anthropic>=2.25,<3  # Claude API
+fastapi>=0.115
+uvicorn>=0.30

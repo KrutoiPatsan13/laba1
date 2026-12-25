@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Коммутатор ZyXEL изнутри</title>
+<meta name="claude:search" content="Интерактивная 3D-модель вскрытого сетевого коммутатора ZyXEL ES-2108, собранная по фотографии. Модель можно вращать, приближать и разбирать на части, выбирать любую из 62 деталей на плате или в списке, читать её подробное описание и спрашивать о ней Claude. Белая сцена, синяя колонка со списком деталей цвета печатной платы. Другие названия: 3D switch teardown, exploded view, схема платы, устройство свитча, разбор коммутатора.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <h1>Коммутатор ZyXEL ES-2108</h1>
+    <p>3D-модель по фотографии. Выберите деталь на модели или в списке.</p>
+    <button type="button" id="open-list" class="open-list" aria-expanded="false" aria-controls="list">Детали</button>
+  </header>
+
+  <nav id="list" class="list" aria-label="Список деталей">
+    <div class="find">
+      <label for="find" class="sr">Найти деталь</label>
+      <input id="find" type="search" placeholder="Название или маркировка" autocomplete="off" spellcheck="false">
+      <button type="button" id="close-list" class="close-list">Закрыть</button>
+    </div>
+    <div id="groups" class="groups"></div>
+    <p id="nothing" class="nothing" hidden>Ничего не нашлось. Попробуйте «память», «питание» или часть маркировки, например W9812.</p>
+  </nav>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <main class="stage">
+    <div id="view" class="view">
+      <p id="loading" class="loading">Собираю модель…</p>
+      <div id="tags" class="tags" aria-hidden="true"></div>
+      <div class="zoom">
+        <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+        <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+      </div>
+    </div>
+    <div id="tools" class="tools">
+      <div class="seg" id="views" role="group" aria-label="Вид">
+        <button type="button" data-view="home">Общий</button>
+        <button type="button" data-view="top">Сверху</button>
+        <button type="button" data-view="front">Спереди</button>
+        <button type="button" data-view="back">Сзади</button>
+      </div>
+      <label class="split" for="explode">Разобрать <input id="explode" type="range" min="0" max="100" value="0"></label>
+      <button type="button" id="toggle-labels" aria-pressed="false">Подписи</button>
+      <button type="button" id="toggle-cover" aria-pressed="false">Крышка</button>
+    </div>
+  </main>
+
+  <section class="info" aria-label="Описание">
+    <div id="info" class="read"></div>
+    <form id="ask" class="ask" autocomplete="off">
+      <label id="ask-label" for="question">Спросить Claude</label>
+      <div class="row">
+        <textarea id="question" rows="1" maxlength="1000" placeholder="Ваш вопрос"></textarea>
+        <button type="submit" id="send">Спросить</button>
+      </div>
+      <p id="ask-note" class="note"></p>
+    </form>
+    <div id="heard" class="sr" role="status"></div>
+  </section>
+</div>
+
+<noscript>Для 3D-модели и описаний нужен JavaScript.</noscript>
+<script src="vendor/three.bundle.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
